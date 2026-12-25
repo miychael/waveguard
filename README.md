@@ -4,9 +4,9 @@ Campus-aware phishing defense for the Pepperdine community: a Chrome extension, 
 
 - **Campus herd immunity.** When a report checks out, every WaveGuard user is warned about it within seconds. Report triage keeps one person from spamming warnings onto everyone's screen (see below).
 - **Organizational context.** WaveGuard knows the campus directory and the domains the campus uses, so "Dean Rivera" writing from gmail.com gets flagged.
-- **Privacy by design.** Browsing is checked with 4-byte hash prefixes. Plaintext only reaches the server when a user reports something.
+- **Privacy by design.** Browsing is checked with 4-byte hash prefixes, not full addresses. Sender names are sent to the campus server for directory lookups, and more detail is sent only when a user reports something, asks "Why?" or hovers over a flagged link.
 
-Hackathon project. Identity is mocked, and production would use Google Workspace SSO. All directory data is fictional.
+Started with oscarZ1 (Oscar Zhou), and miychael (Michael Harwood), now maintained by Michael Harwood. Sign-in is mocked for now, and all directory data is fictional.
 
 ## Layout
 

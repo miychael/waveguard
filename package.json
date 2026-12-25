@@ -2,7 +2,7 @@
   "name": "waveguard",
   "private": true,
   "version": "0.1.0",
-  "description": "Campus-aware phishing defense for the Pepperdine community (hackathon project)",
+  "description": "Campus-aware phishing defense for the Pepperdine community",
   "workspaces": [
     "extension",
     "server",
