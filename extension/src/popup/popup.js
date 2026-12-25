@@ -33,7 +33,16 @@ async function showStatus(url, seq) {
     ({ status } = await send('checkUrl', { url }));
   } catch { /* shown as unknown */ }
   if (seq !== refreshSeq) return; // the user already moved to another tab
-  pill.textContent = STATUS_TEXT[status] ?? STATUS_TEXT.unknown;
+  const host = hostnameOf(url);
+  const { myReports = {} } = await chrome.storage.local.get('myReports');
+  if (seq !== refreshSeq) return;
+  let text = STATUS_TEXT[status] ?? STATUS_TEXT.unknown;
+  if (status === 'clean') {
+    text = myReports[host]
+      ? 'You reported this site. IT decides whether to warn others.'
+      : `No warnings about ${decodeHost(host)}`;
+  }
+  pill.textContent = text;
   pill.className = `pill ${status in STATUS_TEXT ? status : ''}`;
 }
 
@@ -75,7 +84,7 @@ $('report').addEventListener('click', async () => {
     result.textContent = shared
       ? 'Thanks! Everyone at Pepperdine using WaveGuard will now be warned about this site.'
       : 'Thanks! Pepperdine IT will review this site. Everyone is warned once IT agrees or someone else reports it too.';
-    if (shared) showStatus(reported, refreshSeq);
+    showStatus(reported, refreshSeq);
   } catch (err) {
     result.className = 'result error';
     result.textContent = `Report failed: ${err.message}`;
