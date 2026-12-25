@@ -5,7 +5,7 @@ import { clean, flag } from './result.js';
 import { cleanHost, isIpAddress, registrableDomain, secondLevelLabel } from './normalize.js';
 import { decodeHost, hasNonAscii, skeleton } from './homoglyphs.js';
 import { levenshtein } from './levenshtein.js';
-import { DEFAULT_KNOWN_DOMAINS, isKnownDomain } from './known-domains.js';
+import { DEFAULT_KNOWN_DOMAINS, ORG_DOMAINS, isKnownDomain } from './known-domains.js';
 
 // How many typos we tolerate grows with the length of the real name.
 export function maxDistanceFor(label) {
@@ -40,6 +40,6 @@ export function checkLookalike(hostname, knownDomains = DEFAULT_KNOWN_DOMAINS) {
   if (best.distance === 0) {
     return flag('high', `${shown} swaps look-alike characters to imitate ${best.known}. It is not the real ${best.known}.`);
   }
-  const severity = best.distance === 1 ? 'high' : 'medium';
+const severity = best.distance === 1 && ORG_DOMAINS.includes(best.known) ? 'high' : 'medium';
   return flag(severity, `${shown} is spelled almost like ${best.known}, but it is a different website.`);
 }
