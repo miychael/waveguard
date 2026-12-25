@@ -4,3 +4,4 @@ admin/dist/
 .DS_Store
 *.log
 AGENTS.md
+CLAUDE.local.md
